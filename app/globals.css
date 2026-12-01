@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { background: #fffafa; color: #17131a; font-family: 'Public Sans', Inter, system-ui, sans-serif; }
+h1, h2, h3, .font-display { font-family: 'Oswald', 'Archivo', system-ui, sans-serif; font-weight: 600; letter-spacing: 0.01em; text-transform: uppercase; }
+
+/* Crimson gradient text + buttons (live broadcast theme) */
+.grad-text { background: linear-gradient(90deg, #c8102e, #e11d48 55%, #ffa51f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-btn { background: linear-gradient(90deg, #c8102e, #8f0b20); color: #fff; }
+.grad-btn:hover { filter: brightness(1.12); }
+
+@layer components {
+  /* Primary Buy button — crimson, sharp broadcast corners */
+  .btn-buy { background: linear-gradient(90deg, #c8102e, #8f0b20); color: #fff; border-radius: 0.375rem; box-shadow: 0 10px 24px -8px rgba(200, 16, 46, 0.55); transition: filter 0.15s ease, transform 0.15s ease; }
+  .btn-buy:hover { filter: brightness(1.15); transform: translateY(-1px); }
+  /* Free-trial button — solid orange accent, dark text */
+  .btn-trial { background: #ffa51f; color: #1a1005; border-radius: 0.375rem; box-shadow: 0 8px 20px -8px rgba(255, 165, 31, 0.7); transition: filter 0.15s ease, transform 0.15s ease; }
+  .btn-trial:hover { filter: brightness(1.06); transform: translateY(-1px); }
+}
+
+.card { background: #ffffff; border: 1px solid rgba(23,19,26,.1); box-shadow: 0 2px 8px rgba(92,7,20,.06); border-radius: 0.75rem; }
+
+/* Pulsing LIVE dot */
+@keyframes livePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(200,16,46,.55); } 50% { box-shadow: 0 0 0 7px rgba(200,16,46,0); } }
+.live-dot { width: 10px; height: 10px; border-radius: 9999px; background: #c8102e; animation: livePulse 1.6s ease-in-out infinite; flex-shrink: 0; }
+.live-dot-lg { width: 14px; height: 14px; border-radius: 9999px; background: #ff2d55; animation: livePulse 1.6s ease-in-out infinite; flex-shrink: 0; }
+
+/* Live ticker strip */
+@keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker-track { display: inline-flex; white-space: nowrap; animation: tickerScroll 36s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
+
+/* animated background particles (crimson light) */
+@keyframes floatUp { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: .7; } 100% { transform: translateY(-110vh); opacity: 0; } }
+.particle { position: absolute; bottom: -10px; border-radius: 9999px; background: radial-gradient(circle, #f43f5e, transparent 70%); animation: floatUp linear infinite; pointer-events: none; }
+@keyframes kenburns { 0% { transform: scale(1); } 100% { transform: scale(1.08); } }
+.kenburns { animation: kenburns 24s ease-in-out infinite alternate; }
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(200,16,46,.35); } 50% { box-shadow: 0 0 32px 6px rgba(200,16,46,.28); } }
+.pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+/* on-air scanline sweep over the hero image */
+@keyframes scanSweep { 0% { top: -8%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 104%; opacity: 0; } }
+.scanline { position: absolute; left: 0; right: 0; height: 56px; background: linear-gradient(180deg, transparent, rgba(255,165,31,.28), transparent); animation: scanSweep 7s ease-in-out infinite; pointer-events: none; }
+
+.article-body h2 { font-size: 1.55rem; margin: 2rem 0 .75rem; color: #17131a; }
+.article-body h3 { font-size: 1.2rem; margin: 1.5rem 0 .5rem; color: #8f0b20; }
+.article-body p { margin: .75rem 0; line-height: 1.75; color: #2b2328; }
+.article-body ul { list-style: disc; padding-left: 1.4rem; margin: .75rem 0; line-height: 1.7; color: #2b2328; }
+.article-body table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; display: block; overflow-x: auto; }
+.article-body th, .article-body td { border: 1px solid rgba(23,19,26,.12); padding: .55rem .7rem; text-align: left; }
+.article-body th { background: #fff3f3; color: #8f0b20; }
+@media (prefers-reduced-motion: reduce) {
+  .particle, .kenburns, .pulse-glow, .live-dot, .live-dot-lg, .ticker-track, .scanline { animation: none !important; }
+}
